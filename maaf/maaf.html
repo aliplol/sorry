@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permohonan Maaf: Kasus Guinevere</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Pacifico&display=swap');
+
+        :root {
+            --ungu: #8e44ad;
+            --merah: #ff4757;
+            --emas: #ffa502;
+            --hitam: #2f3542;
+            --putih: #f1f2f6;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background: linear-gradient(135deg, #8e44ad 0%, #c0392b 100%);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: white;
+            width: 90%;
+            max-width: 420px;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: var(--ungu);
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+
+        h2 { color: var(--hitam); font-size: 18px; margin-top: 0; }
+
+        p { color: #57606f; font-size: 15px; line-height: 1.6; }
+
+        .hero-display {
+            font-size: 60px;
+            margin: 10px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .btn {
+            border: none;
+            padding: 14px 35px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--ungu), #9b59b6);
+            color: white;
+        }
+
+        .btn-hijau { background: linear-gradient(135deg, #2ed573, #7bed9f); color: white; }
+        .btn-merah { background: linear-gradient(135deg, var(--merah), #ff6b81); color: white; }
+
+        .btn:hover { transform: scale(1.05); }
+
+        /* Slides */
+        .slide { display: none; animation: fadeIn 0.5s; }
+        .slide.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Chat bubble */
+        .chat-bubble {
+            background: #f1f2f6;
+            padding: 15px;
+            border-radius: 15px;
+            border-bottom-left-radius: 5px;
+            margin: 15px 0;
+            position: relative;
+            text-align: left;
+        }
+
+        .chat-bubble::before {
+            content: "Sera:";
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background: var(--merah);
+            color: white;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        /* Bukti interaktif - FOTO */
+        .evidence-box {
+            background: #fff3f3;
+            border: 2px dashed var(--merah);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .evidence-box:hover { transform: scale(1.02); background: #ffe8e8; }
+
+        .evidence-content {
+            display: none;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .evidence-content img {
+            width: 100%;
+            border-radius: 8px;
+            max-height: 300px;
+            object-fit: cover;
+        }
+
+        /* Arrow indicator */
+        .arrow {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            transition: transform 0.3s;
+        }
+
+        .evidence-box.active .arrow {
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        /* Janji list */
+        .promise-box {
+            background: linear-gradient(135deg, #f8f9fa, #e8e8e8);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: left;
+            margin: 15px 0;
+        }
+
+        .promise-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .icon { margin-right: 10px; font-size: 20px; }
+
+        /* Tombol keputusan */
+        .decision-box {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Hasil */
+        .result-screen {
+            display: none;
+        }
+
+        .result-screen.active { display: block; }
+
+        .hearts-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .falling-heart {
+            position: absolute;
+            font-size: 25px;
+            animation: fall 4s linear forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Chibi karakter */
+        .chibi {
+            font-size: 50px;
+            margin: 10px 0;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Efek Hujan Hati -->
+    <div class="hearts-rain" id="heartsRain"></div>
+
+    <div class="card">
+        
+        <!-- SLIDE 1: PEMBUKAAN -->
+        <div class="slide active" id="slide1">
+            <h1>Hai, Sera! 💜</h1>
+            <div class="chibi">🧝‍♀️✨</div>
+            <p>Aku tahu sera lagi marah...<br>dan aku tahu kenapa 😰</p>
+            <p>Siapa yang banned Guinevere?<br>YAP, AKU! 😅</p>
+            <button class="btn btn-primary" onclick="nextSlide(1)">Lanjut ➜</button>
+        </div>
+
+        <!-- SLIDE 2: BUKTI FOTO (DULU SLIDE 3) -->
+        <div class="slide" id="slide2">
+            <h1>Bukti KetidakBERSIKUanku 📸</h1>
+            <p>Klik kotak di bawah buat lihat buktinya:</p>
+            
+            <!-- BUKTI FOTO 1 -->
+            <div class="evidence-box" id="box1" onclick="toggleEvidence('ev1', 'box1')">
+                <span class="arrow">▼</span>
+                📷 Berkas #1: Screenshot Lobby Pick/Ban
+                <div class="evidence-content" id="ev1">
+                    <!-- GANTI SRC DENGAN FOTO KAMU -->
+                    <img src="guin1.jpeg" 
+                         alt="Bukti Lobby" 
+                         id="foto1"
+                         onerror="this.src='https://via.placeholder.com/350x200/ff4757/ffffff?text=FOTO+TIDAK+ADA'">
+                </div>
+            </div>
+
+            <!-- BUKTI FOTO 2 -->
+            <div class="evidence-box" id="box2" onclick="toggleEvidence('ev2', 'box2')">
+                <span class="arrow">▼</span>
+                📷 Berkas #2: Screenshot Chat Saat Itu
+                <div class="evidence-content" id="ev2">
+                    <!-- GANTI SRC DENGAN FOTO KAMU -->
+                    <img src="guin 2.png" 
+                         alt="Bukti Chat" 
+                         id="foto2"
+                         onerror="this.src='https://via.placeholder.com/350x200/ff4757/ffffff?text=FOTO+TIDAK+ADA'">
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="nextSlide(2)">Baca selesai ➜</button>
+        </div>
+
+        <!-- SLIDE 3: PENYESALAN (DULU SLIDE 4) -->
+        <div class="slide" id="slide3">
+            <h1>Maafkan Aku, Sera! 🙏</h1>
+            <div class="chibi">😢💔</div>
+            <p>Aku nggak sengaja ban Guinevere kamu...</p>
+            <p>Aku gak tau kamu mau main guinevere<br>
+          
+            
+            <div class="promise-box">
+                <p style="font-weight: bold; text-align: center; margin-top: 0;">🎯 JANJI KU:</p>
+                <div class="promise-item">
+                    <span class="icon">✅</span> Nggak akan ban hero Sera lagi
+                </div>
+                <div class="promise-item">
+                    <span class="icon">✅</span> selalu support hero yang dipake sera
+                </div>
+                <div class="promise-item">
+                    <span class="icon">✅</span> nggak ngulangi lagi
+                </div>
+                <div class="promise-item">
+                    <span class="icon">✅</span> percaya sama pick sera
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="nextSlide(3)">Lanjut ➜</button>
+        </div>
+
+        <!-- SLIDE 4: KEPUTUSAN (DULU SLIDE 5) -->
+        <div class="slide" id="slide4">
+            <h1>Mau Maafin Aku? 💭</h1>
+            <div class="chibi">🥺👉👈</div>
+            <p>Aku tau aku salah... tapi<br>
+            apakah sera mau maafin aku?</p>
+            
+            <div class="decision-box">
+                <button class="btn btn-hijau" id="btnMaafin" onclick="maafin()">
+                    ❤️ MAafin
+                </button>
+                
+                <button class="btn btn-merah" id="btnGakMaafin" onmouseover="kabur()" onclick="gakMaafin()">
+                    💔 Gak Maafin
+                </button>
+            </div>
+            
+            <p id="resultText" style="margin-top: 20px; font-weight: bold;"></p>
+        </div>
+
+        <!-- HASIL: DIMAFFIN -->
+        <div class="result-screen" id="resultMaafin">
+            <h1 style="font-size: 35px;">YEY! 💖💖💖</h1>
+            <div class="chibi">😍🧝‍♀️💕</div>
+            <p>Terima kasih sudah maafin!</p>
+            <p>Aku janji nggak akan ban Guinevere sera lagi!</p>
+            <p style="font-family: 'Pacifico', cursive; font-size: 20px;">makasih pelosok 💜</p>
+            <button class="btn btn-primary" onclick="location.reload()">Main bareng lagi ya!</button>
+        </div>
+
+        <!-- HASIL: GAK DIMAFFIN -->
+        <div class="result-screen" id="resultGakMaafin">
+            <h1 style="color: var(--merah); font-size: 30px;">AH Masa Sih?! 😭</h1>
+            <div class="chibi">😱❌🧝‍♀️</div>
+            <p>Yaudah...</p>
+            <p>Aku masih tunggu kok...</p>
+            <button class="btn btn-merah" onclick="location.reload()">Coba Lagi</button>
+        </div>
+
+    </div>
+
+    <script>
+        let kaburCount = 0;
+        
+        // Navigasi Slide - LANGSUNG DARI 1 KE 2
+        function nextSlide(current) {
+            document.getElementById('slide' + current).classList.remove('active');
+            document.getElementById('slide' + (current + 1)).classList.add('active');
+        }
+
+        // Toggle Bukti Foto
+        function toggleEvidence(id, boxId) {
+            const ev = document.getElementById(id);
+            const box = document.getElementById(boxId);
+            
+            if (ev.style.display === 'block') {
+                ev.style.display = 'none';
+                box.classList.remove('active');
+            } else {
+                ev.style.display = 'block';
+                box.classList.add('active');
+            }
+        }
+
+        // Tombol Kabur
+        function kabur() {
+            kaburCount++;
+            const btn = document.getElementById('btnGakMaafin');
+            const card = document.querySelector('.card');
+            const maxX = card.offsetWidth - btn.offsetWidth - 40;
+            const maxY = card.offsetHeight - btn.offsetHeight - 40;
+            
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+            
+            btn.style.position = 'absolute';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            
+            // Setelah 5x kabur, berhenti
+            if (kaburCount >= 5) {
+                btn.innerHTML = "YA UDUL AH 😂";
+                btn.onmouseover = null;
+            }
+        }
+
+        // Keputusan: Maafin
+        function maafin() {
+            // Hide semua slide
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById('resultMaafin').classList.add('active');
+            
+            // Buat hujan hati
+            buatHujanHati();
+        }
+
+        // Keputusan: Gak Maafin
+        function gakMaafin() {
+            // Hide semua slide
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById('resultGakMaafin').classList.add('active');
+        }
+
+        // Efek Hujan Hati
+        function buatHujanHati() {
+            const container = document.getElementById('heartsRain');
+            const hearts = ['💜', '🧝‍♀️', '💕', '😍', '💖', '💗'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('falling-heart');
+                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    container.appendChild(heart);
+                    
+                    // Hapus setelah animasi
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 5000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
